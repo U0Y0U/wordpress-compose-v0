@@ -1,0 +1,32 @@
+services:
+  wordpress:
+    image: wordpress
+    container_name: wordpress-app
+    environment:
+      WORDPRESS_DB_HOST: mysql
+      WORDPRESS_DB_NAME: database
+      WORDPRESS_DB_USER: administrator
+      WORDPRESS_DB_PASSWORD: password
+    ports:
+      - "80:80"
+    volumes:
+      - /srv/data/wordpress-app:/var/www/html
+    depends_on:
+      - mysql
+    networks:
+      - wordpress-net
+  mysql:
+    image: mysql:5.7
+    container_name: wordpress-db
+    environment:
+      MYSQL_ROOT_PASSWORD: toor
+      MYSQL_DATABASE: database
+      MYSQL_USER: administrator
+      MYSQL_PASSWORD: password
+    volumes:
+      - /srv/data/wordpress-db/var/lib/mysql
+    networks:
+      - wordpress-net
+networks:
+  wordpress-net:
+    driver: bridge
